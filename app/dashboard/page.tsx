@@ -1,6 +1,8 @@
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { signOut } from '@/lib/auth/actions'
+import { HabitForm } from '@/components/habit-form'
+import { HabitList } from '@/components/habit-list'
 
 export default async function DashboardPage() {
   const supabase = await createClient()
@@ -29,20 +31,13 @@ export default async function DashboardPage() {
           </form>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <div className="p-6 bg-card rounded-lg border">
-            <h2 className="text-xl font-semibold mb-4">Today's Habits</h2>
-            <p className="text-muted-foreground">No habits tracked yet. Create your first habit to get started!</p>
+        <div className="grid gap-6 lg:grid-cols-3">
+          <div className="lg:col-span-2">
+            <HabitList />
           </div>
-
-          <div className="p-6 bg-card rounded-lg border">
-            <h2 className="text-xl font-semibold mb-4">Weekly Progress</h2>
-            <p className="text-muted-foreground">Track your consistency over time</p>
-          </div>
-
-          <div className="p-6 bg-card rounded-lg border">
-            <h2 className="text-xl font-semibold mb-4">Stats</h2>
-            <p className="text-muted-foreground">View your habit statistics</p>
+          
+          <div>
+            <HabitForm />
           </div>
         </div>
       </div>
