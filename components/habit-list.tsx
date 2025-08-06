@@ -42,7 +42,7 @@ export function HabitList() {
       <Card>
         <CardContent className="pt-6">
           <p className="text-center text-muted-foreground">
-            No habits yet. Create your first habit to get started!
+            Aún no tenés hábitos. ¡Creá tu primer hábito para empezar!
           </p>
         </CardContent>
       </Card>
@@ -63,9 +63,9 @@ export function HabitList() {
       })
       
       if (isCompleted) {
-        toast.success(`Great job! "${habitName}" completed`)
+        toast.success(`¡Excelente! "${habitName}" completado`)
       } else {
-        toast.info(`"${habitName}" unmarked`)
+        toast.info(`"${habitName}" desmarcado`)
       }
       
       // Check if all habits are completed
@@ -74,24 +74,24 @@ export function HabitList() {
       
       if (allCompleted && habits && habits.length > 0) {
         setTimeout(() => {
-          toast.success('🎉 All habits completed for today! Amazing work!')
+          toast.success('🎉 ¡Todos los hábitos completados por hoy! ¡Increíble trabajo!')
         }, 500)
       }
     } catch (error) {
       // Revert on error
       setCompletions(prev => ({ ...prev, [habitId]: !isCompleted }))
-      toast.error('Failed to update habit. Please try again.')
+      toast.error('Error al actualizar el hábito. Por favor, intentá de nuevo.')
       console.error('Failed to toggle completion:', error)
     }
   }
   
   const handleDelete = async (id: string, habitName: string) => {
-    if (confirm(`Are you sure you want to delete "${habitName}"?`)) {
+    if (confirm(`¿Estás seguro que querés eliminar "${habitName}"?`)) {
       try {
         await deleteHabit.mutateAsync(id)
-        toast.success(`Habit "${habitName}" deleted`)
+        toast.success(`Hábito "${habitName}" eliminado`)
       } catch (error) {
-        toast.error('Failed to delete habit. Please try again.')
+        toast.error('Error al eliminar el hábito. Por favor, intentá de nuevo.')
         console.error('Failed to delete habit:', error)
       }
     }
@@ -116,9 +116,9 @@ export function HabitList() {
       <Card>
         <CardHeader>
           <div className="flex justify-between items-center">
-            <CardTitle>Today's Habits</CardTitle>
+            <CardTitle>Hábitos de Hoy</CardTitle>
             <div className="text-sm text-muted-foreground">
-              {completedCount}/{habits.length} completed ({completionPercentage}%)
+              {completedCount}/{habits.length} completados ({completionPercentage}%)
             </div>
           </div>
         </CardHeader>
@@ -142,7 +142,7 @@ export function HabitList() {
                     </h3>
                     {habit.type === 'numeric' && habit.unit && (
                       <p className="text-sm text-muted-foreground">
-                        Goal: {habit.goal} {habit.unit}
+                        Meta: {habit.goal} {habit.unit}
                       </p>
                     )}
                   </div>

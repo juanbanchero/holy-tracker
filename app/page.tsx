@@ -10,19 +10,19 @@ export default function HomePage() {
             Holy Tracker
           </h1>
           <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto">
-            Build better habits, track your progress, and achieve your goals with our simple and powerful habit tracking app.
+            Construí mejores hábitos, seguí tu progreso y alcanzá tus metas con nuestra app simple y poderosa de seguimiento de hábitos.
           </p>
         </div>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <Link href="/signup">
             <Button size="lg" className="min-w-[200px]">
-              Get Started Free
+              Empezá Gratis
             </Button>
           </Link>
           <Link href="/login">
             <Button size="lg" variant="outline" className="min-w-[200px]">
-              Sign In
+              Iniciar Sesión
             </Button>
           </Link>
         </div>
@@ -30,23 +30,23 @@ export default function HomePage() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-16 text-left">
           <div className="space-y-2">
             <div className="text-2xl">📱</div>
-            <h3 className="font-semibold">Works Everywhere</h3>
+            <h3 className="font-semibold">Funciona en Todos Lados</h3>
             <p className="text-sm text-muted-foreground">
-              Install on any device. Track habits online or offline.
+              Instalalo en cualquier dispositivo. Seguí tus hábitos online u offline.
             </p>
           </div>
           <div className="space-y-2">
             <div className="text-2xl">📊</div>
-            <h3 className="font-semibold">Visual Progress</h3>
+            <h3 className="font-semibold">Progreso Visual</h3>
             <p className="text-sm text-muted-foreground">
-              See your streaks, stats, and patterns at a glance.
+              Mirá tus rachas, estadísticas y patrones de un vistazo.
             </p>
           </div>
           <div className="space-y-2">
             <div className="text-2xl">🎯</div>
-            <h3 className="font-semibold">Stay Motivated</h3>
+            <h3 className="font-semibold">Mantenete Motivado</h3>
             <p className="text-sm text-muted-foreground">
-              Build consistency with streaks and achievements.
+              Construí consistencia con rachas y logros.
             </p>
           </div>
         </div>

@@ -1,22 +1,24 @@
 import Link from 'next/link'
 import { login } from '@/lib/auth/actions'
 
-export default function LoginPage({
+export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: { message?: string; error?: string }
+  searchParams: Promise<{ message?: string; error?: string }>
 }) {
+  const params = await searchParams
+  
   return (
     <div className="flex min-h-screen flex-col items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="w-full max-w-md space-y-8">
         <div>
           <h2 className="mt-6 text-center text-3xl font-bold tracking-tight">
-            Sign in to your account
+            Iniciá sesión
           </h2>
           <p className="mt-2 text-center text-sm text-muted-foreground">
-            Or{' '}
+            O{' '}
             <Link href="/signup" className="font-medium text-primary hover:underline">
-              create a new account
+              creá una cuenta nueva
             </Link>
           </p>
         </div>
@@ -25,7 +27,7 @@ export default function LoginPage({
           <div className="space-y-4 rounded-md">
             <div>
               <label htmlFor="email" className="block text-sm font-medium mb-2">
-                Email address
+                Correo electrónico
               </label>
               <input
                 id="email"
@@ -34,12 +36,12 @@ export default function LoginPage({
                 autoComplete="email"
                 required
                 className="relative block w-full rounded-md border px-3 py-2 text-foreground placeholder-muted-foreground focus:z-10 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary sm:text-sm"
-                placeholder="Email address"
+                placeholder="tu@email.com"
               />
             </div>
             <div>
               <label htmlFor="password" className="block text-sm font-medium mb-2">
-                Password
+                Contraseña
               </label>
               <input
                 id="password"
@@ -48,23 +50,25 @@ export default function LoginPage({
                 autoComplete="current-password"
                 required
                 className="relative block w-full rounded-md border px-3 py-2 text-foreground placeholder-muted-foreground focus:z-10 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary sm:text-sm"
-                placeholder="Password"
+                placeholder="••••••••"
               />
             </div>
           </div>
 
-          {searchParams?.message && (
+          {params?.message && (
             <div className="rounded-md bg-green-50 dark:bg-green-900/20 p-4">
               <p className="text-sm text-green-800 dark:text-green-200">
-                {searchParams.message}
+                {params.message}
               </p>
             </div>
           )}
 
-          {searchParams?.error && (
+          {params?.error && (
             <div className="rounded-md bg-red-50 dark:bg-red-900/20 p-4">
               <p className="text-sm text-red-800 dark:text-red-200">
-                {searchParams.error}
+                {params.error === 'Email not confirmed' 
+                  ? 'Por favor, confirmá tu email antes de iniciar sesión'
+                  : params.error}
               </p>
             </div>
           )}
@@ -74,7 +78,7 @@ export default function LoginPage({
               type="submit"
               className="group relative flex w-full justify-center rounded-md bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
-              Sign in
+              Iniciar sesión
             </button>
           </div>
         </form>

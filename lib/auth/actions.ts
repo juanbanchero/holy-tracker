@@ -37,7 +37,7 @@ export async function signup(formData: FormData) {
   }
 
   revalidatePath('/', 'layout')
-  redirect('/login?message=' + encodeURIComponent('Check your email to confirm your account'))
+  redirect('/login?message=' + encodeURIComponent('Revisá tu email para confirmar tu cuenta'))
 }
 
 export async function signOut() {

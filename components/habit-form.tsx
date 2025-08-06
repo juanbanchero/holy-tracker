@@ -21,7 +21,7 @@ export function HabitForm({ onSuccess }: { onSuccess?: () => void }) {
     e.preventDefault()
     
     if (!name.trim()) {
-      toast.error('Please enter a habit name')
+      toast.error('Por favor, ingresá un nombre para el hábito')
       return
     }
     
@@ -35,13 +35,13 @@ export function HabitForm({ onSuccess }: { onSuccess?: () => void }) {
         frequencyTarget: 1,
       })
       
-      toast.success(`Habit "${name}" created successfully!`)
+      toast.success(`¡Hábito "${name}" creado exitosamente!`)
       setName('')
       setUnit('')
       setGoal('')
       onSuccess?.()
     } catch (error) {
-      toast.error('Failed to create habit. Please try again.')
+      toast.error('Error al crear el hábito. Por favor, intentá de nuevo.')
       console.error('Failed to create habit:', error)
     }
   }
@@ -49,18 +49,18 @@ export function HabitForm({ onSuccess }: { onSuccess?: () => void }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Create New Habit</CardTitle>
+        <CardTitle>Crear Nuevo Hábito</CardTitle>
         <CardDescription>
-          Add a new habit to track your progress
+          Agregá un nuevo hábito para seguir tu progreso
         </CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <Label htmlFor="name">Habit Name</Label>
+            <Label htmlFor="name">Nombre del Hábito</Label>
             <Input
               id="name"
-              placeholder="e.g., Morning Exercise"
+              placeholder="ej: Ejercicio matutino"
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
@@ -68,36 +68,36 @@ export function HabitForm({ onSuccess }: { onSuccess?: () => void }) {
           </div>
           
           <div>
-            <Label htmlFor="type">Type</Label>
+            <Label htmlFor="type">Tipo</Label>
             <select
               id="type"
               className="w-full rounded-md border px-3 py-2"
               value={type}
               onChange={(e) => setType(e.target.value as 'binary' | 'numeric')}
             >
-              <option value="binary">Yes/No</option>
-              <option value="numeric">Numeric</option>
+              <option value="binary">Sí/No</option>
+              <option value="numeric">Numérico</option>
             </select>
           </div>
           
           {type === 'numeric' && (
             <>
               <div>
-                <Label htmlFor="unit">Unit (optional)</Label>
+                <Label htmlFor="unit">Unidad (opcional)</Label>
                 <Input
                   id="unit"
-                  placeholder="e.g., minutes, pages, glasses"
+                  placeholder="ej: minutos, páginas, vasos"
                   value={unit}
                   onChange={(e) => setUnit(e.target.value)}
                 />
               </div>
               
               <div>
-                <Label htmlFor="goal">Daily Goal (optional)</Label>
+                <Label htmlFor="goal">Meta Diaria (opcional)</Label>
                 <Input
                   id="goal"
                   type="number"
-                  placeholder="e.g., 30"
+                  placeholder="ej: 30"
                   value={goal}
                   onChange={(e) => setGoal(e.target.value)}
                 />
@@ -113,7 +113,7 @@ export function HabitForm({ onSuccess }: { onSuccess?: () => void }) {
             {createHabit.isPending && (
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
             )}
-            Create Habit
+            Crear Hábito
           </Button>
         </form>
       </CardContent>

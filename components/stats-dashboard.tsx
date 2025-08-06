@@ -30,33 +30,33 @@ export function StatsDashboard({ habits = [], completions = {} }: StatsProps) {
   
   const stats = [
     {
-      title: "Today's Progress",
+      title: "Progreso de Hoy",
       value: `${todayPercentage}%`,
-      description: `${completedToday} of ${totalHabits} completed`,
+      description: `${completedToday} de ${totalHabits} completados`,
       icon: Target,
       color: todayPercentage === 100 ? 'text-green-600' : 'text-blue-600',
       bgColor: todayPercentage === 100 ? 'bg-green-100 dark:bg-green-950/20' : 'bg-blue-100 dark:bg-blue-950/20'
     },
     {
-      title: 'Current Streak',
-      value: `${currentStreak} days`,
-      description: currentStreak > 0 ? 'Keep it going!' : 'Start today!',
+      title: 'Racha Actual',
+      value: `${currentStreak} días`,
+      description: currentStreak > 0 ? '¡Seguí así!' : '¡Empezá hoy!',
       icon: Award,
       color: 'text-orange-600',
       bgColor: 'bg-orange-100 dark:bg-orange-950/20'
     },
     {
-      title: 'This Week',
+      title: 'Esta Semana',
       value: `${weeklyProgress}%`,
-      description: 'Weekly completion rate',
+      description: 'Tasa de completado semanal',
       icon: Calendar,
       color: 'text-purple-600',
       bgColor: 'bg-purple-100 dark:bg-purple-950/20'
     },
     {
-      title: 'Active Habits',
+      title: 'Hábitos Activos',
       value: totalHabits.toString(),
-      description: totalHabits === 0 ? 'Create your first habit' : 'Total habits tracking',
+      description: totalHabits === 0 ? 'Creá tu primer hábito' : 'Total de hábitos en seguimiento',
       icon: TrendingUp,
       color: 'text-indigo-600',
       bgColor: 'bg-indigo-100 dark:bg-indigo-950/20'

@@ -5,10 +5,10 @@ import './globals.css'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'Holy Tracker - Habit Tracking App',
-  description: 'Track your habits and build better routines',
+  title: 'Holy Tracker - Seguimiento de Hábitos',
+  description: 'Seguí tus hábitos y construí mejores rutinas. App de productividad personal para argentinos.',
   applicationName: 'Holy Tracker',
-  keywords: ['habit tracker', 'productivity', 'goals', 'routine'],
+  keywords: ['seguimiento de hábitos', 'productividad', 'metas', 'rutina', 'hábitos saludables', 'app argentina'],
   authors: [{ name: 'Juan Banchero' }],
   creator: 'Juan Banchero',
   publisher: 'Juan Banchero',
@@ -19,11 +19,11 @@ export const metadata: Metadata = {
   },
   metadataBase: new URL('https://holy-tracker.vercel.app'),
   openGraph: {
-    title: 'Holy Tracker',
-    description: 'Track your habits and build better routines',
+    title: 'Holy Tracker - Seguimiento de Hábitos',
+    description: 'Seguí tus hábitos y construí mejores rutinas. La app de productividad personal hecha en Argentina.',
     url: 'https://holy-tracker.vercel.app',
     siteName: 'Holy Tracker',
-    locale: 'en_US',
+    locale: 'es_AR',
     type: 'website',
   },
   robots: {

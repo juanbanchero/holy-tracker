@@ -18,12 +18,12 @@ export default async function DashboardPage() {
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
           <div>
-            <h1 className="text-3xl font-bold">Dashboard</h1>
-            <p className="text-muted-foreground mt-2">Welcome back, {user.email}</p>
+            <h1 className="text-3xl font-bold">Panel de Control</h1>
+            <p className="text-muted-foreground mt-2">Bienvenido, {user.email}</p>
           </div>
           <form action={signOut}>
             <Button variant="outline" type="submit">
-              Sign out
+              Cerrar sesión
             </Button>
           </form>
         </div>

@@ -36,13 +36,32 @@ export function useCreateHabit() {
       const { data: { user } } = await supabase.auth.getUser()
       if (!user) throw new Error('User not authenticated')
       
+      // Map frontend field names to database field names
+      const insertData = {
+        user_id: user.id,
+        name: habit.name,
+        type: habit.type || 'binary',
+        icon: habit.icon || null,
+        color: habit.color || null,
+        frequency_type: (habit as any).frequencyType || 'daily',
+        frequency_target: (habit as any).frequencyTarget || 1,
+        unit: habit.unit || null,
+        goal: habit.goal ? String(habit.goal) : null
+      }
+      
+      console.log('Creating habit with data:', insertData)
+      
       const { data, error } = await supabase
         .from('habits')
-        .insert({ ...habit, userId: user.id })
+        .insert(insertData)
         .select()
         .single()
       
-      if (error) throw error
+      if (error) {
+        console.error('Supabase error:', error)
+        throw error
+      }
+      
       return data as Habit
     },
     onSuccess: (data) => {
@@ -58,9 +77,20 @@ export function useUpdateHabit() {
   
   return useMutation({
     mutationFn: async ({ id, ...habit }: Partial<Habit> & { id: string }) => {
+      // Map field names if needed
+      const updateData: any = {}
+      if (habit.name !== undefined) updateData.name = habit.name
+      if (habit.type !== undefined) updateData.type = habit.type
+      if (habit.unit !== undefined) updateData.unit = habit.unit
+      if (habit.goal !== undefined) updateData.goal = habit.goal
+      if (habit.icon !== undefined) updateData.icon = habit.icon
+      if (habit.color !== undefined) updateData.color = habit.color
+      if ((habit as any).frequencyType !== undefined) updateData.frequency_type = (habit as any).frequencyType
+      if ((habit as any).frequencyTarget !== undefined) updateData.frequency_target = (habit as any).frequencyTarget
+      
       const { data, error } = await supabase
         .from('habits')
-        .update(habit)
+        .update(updateData)
         .eq('id', id)
         .select()
         .single()

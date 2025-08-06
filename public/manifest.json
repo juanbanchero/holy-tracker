@@ -1,7 +1,7 @@
 {
-  "name": "Holy Tracker - Habit Tracking App",
+  "name": "Holy Tracker - Seguimiento de Hábitos",
   "short_name": "Holy Tracker",
-  "description": "Track your habits and build better routines",
+  "description": "Seguí tus hábitos y construí mejores rutinas",
   "theme_color": "#000000",
   "background_color": "#ffffff",
   "display": "standalone",
@@ -62,16 +62,16 @@
   "categories": ["productivity", "lifestyle"],
   "shortcuts": [
     {
-      "name": "Today's Habits",
-      "short_name": "Today",
-      "description": "View and track today's habits",
+      "name": "Hábitos de Hoy",
+      "short_name": "Hoy",
+      "description": "Ver y seguir los hábitos de hoy",
       "url": "/dashboard?view=today",
       "icons": [{ "src": "/icon-96x96.png", "sizes": "96x96" }]
     },
     {
-      "name": "Add Habit",
-      "short_name": "Add",
-      "description": "Create a new habit",
+      "name": "Agregar Hábito",
+      "short_name": "Agregar",
+      "description": "Crear un nuevo hábito",
       "url": "/dashboard/habits/new",
       "icons": [{ "src": "/icon-96x96.png", "sizes": "96x96" }]
     }
