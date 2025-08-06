@@ -51,6 +51,7 @@ export const viewport: Viewport = {
 
 import { ThemeProvider } from '@/components/theme-provider'
 import { Providers } from '@/components/providers'
+import { Toaster } from 'sonner'
 
 export default function RootLayout({
   children,
@@ -68,6 +69,11 @@ export default function RootLayout({
         >
           <Providers>
             {children}
+            <Toaster 
+              position="bottom-right"
+              richColors
+              closeButton
+            />
           </Providers>
         </ThemeProvider>
       </body>

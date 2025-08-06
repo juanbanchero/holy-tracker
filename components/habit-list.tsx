@@ -1,17 +1,33 @@
 'use client'
 
-import { useHabits, useDeleteHabit, useToggleCompletion } from '@/lib/hooks/use-habits'
+import { useState, useEffect } from 'react'
+import { useHabits, useDeleteHabit, useToggleCompletion, useHabitCompletions } from '@/lib/hooks/use-habits'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { Check, X, Trash2, Loader2 } from 'lucide-react'
+import { Input } from '@/components/ui/input'
+import { Check, X, Trash2, Loader2, CheckCircle2, Circle } from 'lucide-react'
 import { format } from 'date-fns'
+import { toast } from 'sonner'
 
 export function HabitList() {
   const { data: habits, isLoading } = useHabits()
   const deleteHabit = useDeleteHabit()
   const toggleCompletion = useToggleCompletion()
+  const [completions, setCompletions] = useState<Record<string, boolean>>({})
   
   const today = format(new Date(), 'yyyy-MM-dd')
+  
+  // Track completion states locally for immediate feedback
+  useEffect(() => {
+    if (habits) {
+      const newCompletions: Record<string, boolean> = {}
+      habits.forEach(habit => {
+        // This would ideally come from the database
+        newCompletions[habit.id] = false
+      })
+      setCompletions(newCompletions)
+    }
+  }, [habits])
   
   if (isLoading) {
     return (
@@ -33,78 +49,149 @@ export function HabitList() {
     )
   }
   
-  const handleToggle = async (habitId: string, currentValue?: number) => {
-    const newValue = currentValue === 1 ? 0 : 1
+  const handleToggle = async (habitId: string, habitName: string) => {
+    const isCompleted = !completions[habitId]
+    
+    // Optimistic update
+    setCompletions(prev => ({ ...prev, [habitId]: isCompleted }))
+    
+    try {
+      await toggleCompletion.mutateAsync({
+        habitId,
+        date: today,
+        value: isCompleted ? 1 : 0,
+      })
+      
+      if (isCompleted) {
+        toast.success(`Great job! "${habitName}" completed`)
+      } else {
+        toast.info(`"${habitName}" unmarked`)
+      }
+      
+      // Check if all habits are completed
+      const allCompleted = Object.values({ ...completions, [habitId]: isCompleted })
+        .filter(Boolean).length === habits?.length
+      
+      if (allCompleted && habits && habits.length > 0) {
+        setTimeout(() => {
+          toast.success('🎉 All habits completed for today! Amazing work!')
+        }, 500)
+      }
+    } catch (error) {
+      // Revert on error
+      setCompletions(prev => ({ ...prev, [habitId]: !isCompleted }))
+      toast.error('Failed to update habit. Please try again.')
+      console.error('Failed to toggle completion:', error)
+    }
+  }
+  
+  const handleDelete = async (id: string, habitName: string) => {
+    if (confirm(`Are you sure you want to delete "${habitName}"?`)) {
+      try {
+        await deleteHabit.mutateAsync(id)
+        toast.success(`Habit "${habitName}" deleted`)
+      } catch (error) {
+        toast.error('Failed to delete habit. Please try again.')
+        console.error('Failed to delete habit:', error)
+      }
+    }
+  }
+  
+  const handleNumericUpdate = async (habitId: string, value: string) => {
+    const numValue = parseFloat(value) || 0
     await toggleCompletion.mutateAsync({
       habitId,
       date: today,
-      value: newValue,
+      value: numValue,
     })
   }
   
-  const handleDelete = async (id: string) => {
-    if (confirm('Are you sure you want to delete this habit?')) {
-      await deleteHabit.mutateAsync(id)
-    }
-  }
+  const completedCount = Object.values(completions).filter(Boolean).length
+  const completionPercentage = habits.length > 0 
+    ? Math.round((completedCount / habits.length) * 100)
+    : 0
   
   return (
     <div className="space-y-4">
       <Card>
         <CardHeader>
-          <CardTitle>Today's Habits</CardTitle>
+          <div className="flex justify-between items-center">
+            <CardTitle>Today's Habits</CardTitle>
+            <div className="text-sm text-muted-foreground">
+              {completedCount}/{habits.length} completed ({completionPercentage}%)
+            </div>
+          </div>
         </CardHeader>
         <CardContent>
           <div className="space-y-3">
-            {habits.map((habit) => (
-              <div
-                key={habit.id}
-                className="flex items-center justify-between p-3 rounded-lg border hover:bg-accent/50 transition-colors"
-              >
-                <div className="flex-1">
-                  <h3 className="font-medium">{habit.name}</h3>
-                  {habit.type === 'numeric' && habit.unit && (
-                    <p className="text-sm text-muted-foreground">
-                      Goal: {habit.goal} {habit.unit}
-                    </p>
-                  )}
-                </div>
-                
-                <div className="flex items-center gap-2">
-                  {habit.type === 'binary' ? (
+            {habits.map((habit) => {
+              const isCompleted = completions[habit.id]
+              
+              return (
+                <div
+                  key={habit.id}
+                  className={`flex items-center justify-between p-4 rounded-lg border transition-all ${
+                    isCompleted 
+                      ? 'bg-green-50 dark:bg-green-950/20 border-green-200 dark:border-green-800' 
+                      : 'hover:bg-accent/50'
+                  }`}
+                >
+                  <div className="flex-1">
+                    <h3 className={`font-medium ${isCompleted ? 'line-through text-muted-foreground' : ''}`}>
+                      {habit.name}
+                    </h3>
+                    {habit.type === 'numeric' && habit.unit && (
+                      <p className="text-sm text-muted-foreground">
+                        Goal: {habit.goal} {habit.unit}
+                      </p>
+                    )}
+                  </div>
+                  
+                  <div className="flex items-center gap-2">
+                    {habit.type === 'binary' ? (
+                      <Button
+                        size="icon"
+                        variant={isCompleted ? 'default' : 'outline'}
+                        onClick={() => handleToggle(habit.id, habit.name)}
+                        disabled={toggleCompletion.isPending}
+                        className={isCompleted ? 'bg-green-600 hover:bg-green-700' : ''}
+                      >
+                        {isCompleted ? (
+                          <CheckCircle2 className="h-5 w-5" />
+                        ) : (
+                          <Circle className="h-5 w-5" />
+                        )}
+                      </Button>
+                    ) : (
+                      <div className="flex items-center gap-2">
+                        <Input
+                          type="number"
+                          className="w-20"
+                          placeholder="0"
+                          onBlur={(e) => handleNumericUpdate(habit.id, e.target.value)}
+                          disabled={toggleCompletion.isPending}
+                        />
+                        <span className="text-sm text-muted-foreground">
+                          {habit.unit}
+                        </span>
+                      </div>
+                    )}
+                    
                     <Button
                       size="icon"
-                      variant="outline"
-                      onClick={() => handleToggle(habit.id, 0)}
-                      disabled={toggleCompletion.isPending}
+                      variant="ghost"
+                      onClick={() => handleDelete(habit.id, habit.name)}
+                      disabled={deleteHabit.isPending}
                     >
-                      <Check className="h-4 w-4" />
+                      <Trash2 className="h-4 w-4 text-destructive" />
                     </Button>
-                  ) : (
-                    <Input
-                      type="number"
-                      className="w-20"
-                      placeholder="0"
-                      disabled={toggleCompletion.isPending}
-                    />
-                  )}
-                  
-                  <Button
-                    size="icon"
-                    variant="ghost"
-                    onClick={() => handleDelete(habit.id)}
-                    disabled={deleteHabit.isPending}
-                  >
-                    <Trash2 className="h-4 w-4 text-destructive" />
-                  </Button>
+                  </div>
                 </div>
-              </div>
-            ))}
+              )
+            })}
           </div>
         </CardContent>
       </Card>
     </div>
   )
 }
-
-import { Input } from '@/components/ui/input'

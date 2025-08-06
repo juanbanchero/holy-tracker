@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Loader2 } from 'lucide-react'
+import { toast } from 'sonner'
 
 export function HabitForm({ onSuccess }: { onSuccess?: () => void }) {
   const [name, setName] = useState('')
@@ -19,7 +20,10 @@ export function HabitForm({ onSuccess }: { onSuccess?: () => void }) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     
-    if (!name.trim()) return
+    if (!name.trim()) {
+      toast.error('Please enter a habit name')
+      return
+    }
     
     try {
       await createHabit.mutateAsync({
@@ -31,11 +35,13 @@ export function HabitForm({ onSuccess }: { onSuccess?: () => void }) {
         frequencyTarget: 1,
       })
       
+      toast.success(`Habit "${name}" created successfully!`)
       setName('')
       setUnit('')
       setGoal('')
       onSuccess?.()
     } catch (error) {
+      toast.error('Failed to create habit. Please try again.')
       console.error('Failed to create habit:', error)
     }
   }
