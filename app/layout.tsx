@@ -2,7 +2,11 @@ import type { Metadata, Viewport } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
 
-const inter = Inter({ subsets: ['latin'] })
+const inter = Inter({ 
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-inter',
+})
 
 export const metadata: Metadata = {
   title: 'Holy Tracker - Seguimiento de Hábitos',
@@ -51,7 +55,7 @@ export const viewport: Viewport = {
 
 import { ThemeProvider } from '@/components/theme-provider'
 import { Providers } from '@/components/providers'
-import { Toaster } from 'sonner'
+import { ToastContainer } from '@/components/ui/toast'
 
 export default function RootLayout({
   children,
@@ -59,21 +63,17 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>
+    <html lang="es" suppressHydrationWarning className="dark">
+      <body className={`${inter.className} ${inter.variable} dark bg-black`}>
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
-          enableSystem
+          defaultTheme="dark"
+          enableSystem={false}
           disableTransitionOnChange
         >
           <Providers>
             {children}
-            <Toaster 
-              position="bottom-right"
-              richColors
-              closeButton
-            />
+            <ToastContainer />
           </Providers>
         </ThemeProvider>
       </body>

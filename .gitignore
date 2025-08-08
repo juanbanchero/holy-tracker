@@ -40,3 +40,21 @@ next-env.d.ts
 
 # drizzle
 drizzle
+
+# Claude Code workspace
+.claude/
+
+# Supabase temp files
+supabase/.temp/
+
+# Generated PWA files
+public/workbox-*.js
+
+# Development documentation
+development_plan.md
+test-fixes.md
+MINIMALIST_DESIGN_SYSTEM.md
+
+# Example/demo files
+*-example.tsx
+*-example.ts

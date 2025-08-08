@@ -1,7 +1,12 @@
-# Claude Code Context - Holy Tracker
+# Claude Code Context - Holy Tracker V2
 
 ## Project Overview
-Holy Tracker is a personal habit tracking PWA built with Next.js 15, designed for tracking daily habits with offline support and cross-device synchronization.
+Holy Tracker V2 is a modern metrics and habit tracking PWA built with Next.js 15. It features a sophisticated architecture that separates:
+- **Metrics**: Measurable data points (sleep hours, mood, weight, income)
+- **Habits**: Recurring activities (exercise, meditation, reading)
+- **Goals**: Targets linked to metrics or habits (40h deep work/week, gym 3x/week)
+
+Designed with offline support, cross-device synchronization, and a professional power-user interface.
 
 ## Key Technical Decisions
 
@@ -16,10 +21,14 @@ Holy Tracker is a personal habit tracking PWA built with Next.js 15, designed fo
 - **Client State**: Zustand for UI state and offline data
 - **Optimistic Updates**: All mutations update UI immediately, then sync
 
-### Database Design
+### Database Design (V2 Schema)
 - **Row Level Security**: All data access controlled at database level
-- **Soft Deletes**: Consider implementing for habits (not yet implemented)
-- **Unique Constraints**: One completion per habit per day
+- **Four Core Tables**:
+  - `metrics`: Measurable data types with configurable units and scales
+  - `habits_v2`: Recurring activities with frequency targets
+  - `goals`: Targets linked to metrics or habits with operators (>=, <=, =)
+  - `entries`: Unified tracking for both metric values and habit completions
+- **Unique Constraints**: One entry per metric/habit per day per user
 
 ## Common Commands
 
@@ -40,25 +49,29 @@ npm run db:studio    # Visual database editor
 
 ### ✅ Completed
 - Authentication flow (login/signup/logout)
-- Basic habit CRUD operations
+- V2 Architecture with metrics, habits, and goals separation
+- Advanced habit tracking with frequency targets
+- Metric tracking with multiple types (numeric, scale, boolean, duration)
+- Goals system with progress tracking
 - PWA configuration with offline support
 - Dark/light theme support
 - Database schema with RLS policies
-- State management setup
+- State management with Zustand and TanStack Query
+- Command palette for quick actions
+- Data visualization with charts
+- Keyboard-first navigation
 
 ### 🚧 In Progress
-- Habit completion tracking UI
 - Data persistence for offline mode
-- Calendar view component
+- Push notifications for reminders
 
 ### 📋 TODO (Priority Order)
-1. Fix habit completion toggle functionality
-2. Add visual feedback for completed habits
-3. Implement streak calculation
-4. Create calendar heatmap view
-5. Add habit statistics dashboard
-6. Implement data export functionality
-7. Add push notifications for reminders
+1. Implement data export functionality
+2. Add correlation analysis between metrics
+3. Enhance offline sync queue
+4. Add more chart types and visualizations
+5. Implement habit templates
+6. Add social features (optional)
 
 ## Known Issues & Solutions
 
@@ -108,15 +121,21 @@ const { data, isLoading, error } = useQuery({
 
 ### Database Operations
 ```tsx
-// Always check auth before database operations
+// Example for V2 schema
 const { data: { user } } = await supabase.auth.getUser()
 if (!user) throw new Error('Unauthorized')
 
-// Use proper error handling
+// Creating a habit entry
 try {
   const { data, error } = await supabase
-    .from('habits')
-    .insert({ ...values, userId: user.id })
+    .from('entries')
+    .insert({
+      userId: user.id,
+      entryType: 'habit',
+      targetId: habitId,
+      date: new Date().toISOString().split('T')[0],
+      value: 1 // 1 for completed, 0 for not completed
+    })
   if (error) throw error
   return data
 } catch (error) {
@@ -172,5 +191,5 @@ Currently no tests implemented. When adding tests:
 ## Contact
 
 **Developer**: Juan Banchero
-**Project Start**: January 2025
+**Project Start**: August 2025
 **Stack Version**: Next.js 15, React 19, TypeScript 5.6

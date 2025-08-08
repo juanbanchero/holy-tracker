@@ -1,13 +1,25 @@
 import * as React from 'react'
 import { cn } from '@/lib/utils'
 
-const Input = React.forwardRef<HTMLInputElement, React.ComponentProps<'input'>>(
+export interface InputProps
+  extends React.InputHTMLAttributes<HTMLInputElement> {}
+
+const Input = React.forwardRef<HTMLInputElement, InputProps>(
   ({ className, type, ...props }, ref) => {
     return (
       <input
         type={type}
         className={cn(
-          'flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
+          // Minimal input styles - clean and professional
+          'flex h-9 w-full rounded-[6px] border border-border bg-background px-3 py-2',
+          'text-[14px] leading-none',
+          'transition-[border-color] duration-[100ms] ease-out',
+          'placeholder:text-muted',
+          'hover:border-border-hover',
+          'focus:border-foreground focus:outline-none',
+          'disabled:cursor-not-allowed disabled:opacity-50',
+          // Remove Safari default styling
+          'appearance-none',
           className
         )}
         ref={ref}
